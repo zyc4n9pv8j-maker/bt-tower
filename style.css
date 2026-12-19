@@ -66,6 +66,15 @@ nav a{
 
 /* GALLERY */
 
+.gallery-view{
+  margin:0 0 2rem;
+}
+
+.view-title{
+  margin:0 0 .5rem;
+  text-decoration:none;
+}
+
 .pair{
   display:flex;
   flex-wrap:wrap;
@@ -79,6 +88,11 @@ figure{
   flex-direction:column;
 }
 
+figure.landscape{
+  flex:0 1 400px;
+  max-width:100%;
+}
+
 figure img{
   width:100%;
   height:auto;
@@ -87,27 +101,6 @@ figure img{
 
 figcaption{
   margin-top:.3rem;
-}
-
-
-/* EXPANDABLE VIEWS */
-
-details{
-  margin:1rem 0;
-}
-
-summary{
-  cursor:pointer;
-  text-decoration:underline;
-  list-style:none;
-}
-
-summary::-webkit-details-marker{
-  display:none;
-}
-
-details .pair{
-  margin-top:.5rem;
 }
 
 
@@ -131,27 +124,8 @@ details .pair{
   height:auto;
 }
 
-/* IMPORTANT: Prevent both images appearing together */
-
 .image-toggle img[hidden]{
   display:none;
-}
-
-
-/* ORIGINAL PLACEHOLDER STYLING */
-
-.placeholder{
-  flex:1;
-  min-height:150px;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  background:
-    linear-gradient(90deg,#000 50%,transparent 0) top/20px 2px repeat-x,
-    linear-gradient(90deg,#000 50%,transparent 0) bottom/20px 2px repeat-x,
-    linear-gradient(0deg,#000 50%,transparent 0) left/2px 20px repeat-y,
-    linear-gradient(0deg,#000 50%,transparent 0) right/2px 20px repeat-y,
-    #fff;
 }
 
 
@@ -171,11 +145,4 @@ details .pair{
 
 footer{
   margin-top:3rem;
-}
-
-/* LANDSCAPE VIEW */
-
-figure.landscape{
-  flex:0 1 400px;
-  max-width:100%;
 }
