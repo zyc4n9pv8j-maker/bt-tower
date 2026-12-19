@@ -96,4 +96,75 @@
 
         <img class="sketch"
              src="images/view3-sketch.jpg"
-          
+             alt="BT Tower, view 3, sketch">
+
+        <img class="photo"
+             src="images/view3-photo.jpg"
+             alt="BT Tower, view 3, photograph"
+             hidden>
+
+      </button>
+
+      <figcaption>-</figcaption>
+
+    </figure>
+  </div>
+</details>
+
+
+<footer>&copy; 2026 SC</footer>
+
+
+<script>
+
+// Switch between sketch and photograph
+
+document.querySelectorAll('.image-toggle').forEach(function(button) {
+
+  button.addEventListener('click', function() {
+
+    const sketch = button.querySelector('.sketch');
+    const photo = button.querySelector('.photo');
+
+    const showingSketch = !sketch.hidden;
+
+    sketch.hidden = showingSketch;
+    photo.hidden = !showingSketch;
+
+    button.setAttribute(
+      'aria-label',
+      showingSketch ? 'Show sketch' : 'Show photograph'
+    );
+
+  });
+
+});
+
+
+// Reset to sketch when a view closes
+
+document.querySelectorAll('details[name="views"]').forEach(function(detail) {
+
+  detail.addEventListener('toggle', function() {
+
+    if (!detail.open) {
+
+      const sketch = detail.querySelector('.sketch');
+      const photo = detail.querySelector('.photo');
+      const button = detail.querySelector('.image-toggle');
+
+      sketch.hidden = false;
+      photo.hidden = true;
+
+      button.setAttribute('aria-label', 'Show photograph');
+
+    }
+
+  });
+
+});
+
+</script>
+
+</body>
+</html>
