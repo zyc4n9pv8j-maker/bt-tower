@@ -172,3 +172,10 @@ details .pair{
 footer{
   margin-top:3rem;
 }
+
+/* LANDSCAPE VIEW */
+
+figure.landscape{
+  flex:0 1 400px;
+  max-width:100%;
+}
