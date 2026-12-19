@@ -230,65 +230,67 @@
 
 <script>
 
-// Sketch / photograph switching
-
 document.querySelectorAll('.image-toggle').forEach(function(button) {
 
   const sketch = button.querySelector('.sketch');
   const photo = button.querySelector('.photo');
 
-  // Display the selected image
+  let showingPhoto = false;
+  let clicked = false;
 
-  function showPhoto(show) {
-
-    sketch.hidden = show;
-    photo.hidden = !show;
-
-    button.setAttribute(
-      'aria-label',
-      show ? 'Show sketch' : 'Show photograph'
-    );
-
-  }
-
-
-  // Click or tap to switch images
-
-  button.addEventListener('click', function() {
-
-    showPhoto(!photo.hidden);
-
-  });
-
-
-  // Hover functionality for desktop mice
-
-  const desktopHover = window.matchMedia(
+  const canHover = window.matchMedia(
     '(hover: hover) and (pointer: fine)'
   );
 
+  function updateImage() {
+    sketch.hidden = showingPhoto;
+    photo.hidden = !showingPhoto;
+
+    button.setAttribute(
+      'aria-label',
+      showingPhoto ? 'Show sketch' : 'Show photograph'
+    );
+  }
+
+  // Click on desktop or tap on mobile
+  button.addEventListener('click', function() {
+
+    showingPhoto = !showingPhoto;
+    clicked = true;
+
+    updateImage();
+
+  });
+
+  // Hover only on devices with a real mouse
   button.addEventListener('pointerenter', function(event) {
 
-    if (desktopHover.matches && event.pointerType === 'mouse') {
+    if (canHover.matches && event.pointerType === 'mouse') {
 
-      showPhoto(true);
+      if (!clicked) {
+        showingPhoto = true;
+        updateImage();
+      }
 
     }
 
   });
 
-
-  // Return to sketch when mouse leaves
-
+  // Return to sketch when the mouse leaves
   button.addEventListener('pointerleave', function(event) {
 
-    if (desktopHover.matches && event.pointerType === 'mouse') {
+    if (canHover.matches && event.pointerType === 'mouse') {
 
-      showPhoto(false);
+      showingPhoto = false;
+      clicked = false;
+
+      updateImage();
 
     }
 
   });
+
+  updateImage();
 
 });
 
