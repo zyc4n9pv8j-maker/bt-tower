@@ -51,3 +51,4 @@ details .pair{margin-top:.5rem}
 .image-toggle img[hidden]{
   display:none;
 }
+figure img{width:100%;height:auto;display:block}
