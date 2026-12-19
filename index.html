@@ -6,27 +6,34 @@
 <title>BT Tower</title>
 <link rel="stylesheet" href="style.css?v=3">
 </head>
+  <script>
+document.querySelectorAll('details').forEach(function(d){
+  d.addEventListener('toggle',function(){
+    if(d.open){document.querySelectorAll('details').forEach(function(o){if(o!==d)o.open=false;});}
+  });
+});
+</script>
 <body>
 <h1><a href="index.html">BT Tower</a></h1>
 <nav>
   <a href="index.html">gallery</a>
   <a href="about.html">about</a>
 </nav>
-<details>
+<details name="views">
   <summary>View 1</summary>
   <div class="pair">
     <figure><img src="images/view1-photo.jpg" alt="BT Tower, view 1, photo"><figcaption>View 1, Photo</figcaption></figure>
     <figure><div class="placeholder">view 1, sketch</div><figcaption>View 1, Sketch</figcaption></figure>
   </div>
 </details>
-<details>
+<details name="views">
   <summary>View 2</summary>
   <div class="pair">
     <figure><img src="images/view2-photo.jpg" alt="BT Tower, view 2, photo"><figcaption>View 2, Photo</figcaption></figure>
     <figure><div class="placeholder">view 2, sketch</div><figcaption>View 2, Sketch</figcaption></figure>
   </div>
 </details>
-<details>
+<details name="views">
   <summary>View 3</summary>
   <div class="pair">
     <figure><img src="images/view3-photo.jpg" alt="BT Tower, view 3, photo"><figcaption>View 3, Photo</figcaption></figure>
