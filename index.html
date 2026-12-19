@@ -230,24 +230,63 @@
 
 <script>
 
-// Switch between sketch and photograph
+// Sketch / photograph switching
 
 document.querySelectorAll('.image-toggle').forEach(function(button) {
 
-  button.addEventListener('click', function() {
+  const sketch = button.querySelector('.sketch');
+  const photo = button.querySelector('.photo');
 
-    const sketch = button.querySelector('.sketch');
-    const photo = button.querySelector('.photo');
+  // Display the selected image
 
-    const showingSketch = !sketch.hidden;
+  function showPhoto(show) {
 
-    sketch.hidden = showingSketch;
-    photo.hidden = !showingSketch;
+    sketch.hidden = show;
+    photo.hidden = !show;
 
     button.setAttribute(
       'aria-label',
-      showingSketch ? 'Show sketch' : 'Show photograph'
+      show ? 'Show sketch' : 'Show photograph'
     );
+
+  }
+
+
+  // Click or tap to switch images
+
+  button.addEventListener('click', function() {
+
+    showPhoto(!sketch.hidden);
+
+  });
+
+
+  // Hover functionality for desktop mice
+
+  const desktopHover = window.matchMedia(
+    '(hover: hover) and (pointer: fine)'
+  );
+
+  button.addEventListener('pointerenter', function(event) {
+
+    if (desktopHover.matches && event.pointerType === 'mouse') {
+
+      showPhoto(true);
+
+    }
+
+  });
+
+
+  // Return to sketch when mouse leaves
+
+  button.addEventListener('pointerleave', function(event) {
+
+    if (desktopHover.matches && event.pointerType === 'mouse') {
+
+      showPhoto(false);
+
+    }
 
   });
 
