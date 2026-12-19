@@ -6,10 +6,10 @@ h2{margin:2rem 0 .5rem}
 nav{margin-bottom:2rem}
 nav a{margin-right:1rem}
 .pair{display:flex;flex-wrap:wrap;gap:1rem}
-figure{margin:0;flex:1 1 300px;display:flex;flex-direction:column}
+figure{margin:0;flex:0 1 220px;display:flex;flex-direction:column}
 figure img{width:100%;height:auto;display:block}
 figcaption{margin-top:.3rem}
 footer{margin-top:3rem}
-.placeholder{flex:1;min-height:300px;display:flex;align-items:center;justify-content:center;background:linear-gradient(90deg,#000 50%,transparent 0) top/20px 2px repeat-x,linear-gradient(90deg,#000 50%,transparent 0) bottom/20px 2px repeat-x,linear-gradient(0deg,#000 50%,transparent 0) left/2px 20px repeat-y,linear-gradient(0deg,#000 50%,transparent 0) right/2px 20px repeat-y,#fff}
+.placeholder{flex:1;min-height:150px;display:flex;align-items:center;justify-content:center;background:linear-gradient(90deg,#000 50%,transparent 0) top/20px 2px repeat-x,linear-gradient(90deg,#000 50%,transparent 0) bottom/20px 2px repeat-x,linear-gradient(0deg,#000 50%,transparent 0) left/2px 20px repeat-y,linear-gradient(0deg,#000 50%,transparent 0) right/2px 20px repeat-y,#fff}
 .tower{text-align:center;white-space:nowrap;margin:2rem 0;width:calc(100vw - 4rem)}
 @media(max-width:500px){.tower{font-size:3.2vw}}
