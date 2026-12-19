@@ -109,4 +109,151 @@
               aria-label="Show photograph">
 
         <img class="sketch"
-             src="images/
+             src="images/view4-sketch.jpg"
+             alt="BT Tower, view 4, sketch">
+
+        <img class="photo"
+             src="images/view4-photo.jpg"
+             alt="BT Tower, view 4, photograph"
+             hidden>
+
+      </button>
+
+      <figcaption>roof of the bm western range 15.06.22</figcaption>
+    </figure>
+  </div>
+</section>
+
+
+<!-- VIEW 5 - PORTRAIT -->
+
+<section class="gallery-view">
+  <div class="pair">
+    <figure>
+      <button class="image-toggle" type="button"
+              aria-label="Show photograph">
+
+        <img class="sketch"
+             src="images/view5-sketch.jpg"
+             alt="BT Tower, view 5, sketch">
+
+        <img class="photo"
+             src="images/view5-photo.jpg"
+             alt="BT Tower, view 5, photograph"
+             hidden>
+
+      </button>
+
+      <figcaption>coram's fields 19.04.24</figcaption>
+    </figure>
+  </div>
+</section>
+
+
+<!-- VIEW 6 - PORTRAIT -->
+
+<section class="gallery-view">
+  <div class="pair">
+    <figure>
+      <button class="image-toggle" type="button"
+              aria-label="Show photograph">
+
+        <img class="sketch"
+             src="images/view6-sketch.jpg"
+             alt="BT Tower, view 6, sketch">
+
+        <img class="photo"
+             src="images/view6-photo.jpg"
+             alt="BT Tower, view 6, photograph"
+             hidden>
+
+      </button>
+
+      <figcaption>ovg between camden rd and cally rd 20.05.23</figcaption>
+    </figure>
+  </div>
+</section>
+
+
+<!-- VIEW 7 - LANDSCAPE -->
+
+<section class="gallery-view">
+  <div class="pair">
+    <figure class="landscape">
+      <button class="image-toggle" type="button"
+              aria-label="Show photograph">
+
+        <img class="sketch"
+             src="images/view7-sketch.jpg"
+             alt="BT Tower, view 7, sketch">
+
+        <img class="photo"
+             src="images/view7-photo.jpg"
+             alt="BT Tower, view 7, photograph"
+             hidden>
+
+      </button>
+
+      <figcaption>level 07 uk house 12.02.24</figcaption>
+    </figure>
+  </div>
+</section>
+
+
+<!-- VIEW 8 - PORTRAIT -->
+
+<section class="gallery-view">
+  <div class="pair">
+    <figure>
+      <button class="image-toggle" type="button"
+              aria-label="Show photograph">
+
+        <img class="sketch"
+             src="images/view8-sketch.jpg"
+             alt="BT Tower, view 8, sketch">
+
+        <img class="photo"
+             src="images/view8-photo.jpg"
+             alt="BT Tower, view 8, photograph"
+             hidden>
+
+      </button>
+
+      <figcaption>parliament hill 10.04.23</figcaption>
+    </figure>
+  </div>
+</section>
+
+
+<footer>&copy; 2026 SC</footer>
+
+
+<script>
+
+// Switch between sketch and photograph
+
+document.querySelectorAll('.image-toggle').forEach(function(button) {
+
+  button.addEventListener('click', function() {
+
+    const sketch = button.querySelector('.sketch');
+    const photo = button.querySelector('.photo');
+
+    const showingSketch = !sketch.hidden;
+
+    sketch.hidden = showingSketch;
+    photo.hidden = !showingSketch;
+
+    button.setAttribute(
+      'aria-label',
+      showingSketch ? 'Show sketch' : 'Show photograph'
+    );
+
+  });
+
+});
+
+</script>
+
+</body>
+</html>
