@@ -17,3 +17,7 @@ details{margin:1rem 0}
 summary{cursor:pointer;text-decoration:underline;list-style:none}
 summary::-webkit-details-marker{display:none}
 details .pair{margin-top:.5rem}
+.site-header{display:flex;flex-direction:column;align-items:flex-start;gap:.5rem;margin-bottom:2rem}
+.logo{height:5rem;width:auto;display:block}
+.site-header h1{margin:0}
+.site-header nav{margin:0}
